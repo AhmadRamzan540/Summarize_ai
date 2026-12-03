@@ -1,0 +1,15 @@
+# Render blueprint: backend API only (free tier).
+# The database is Neon Postgres (free tier) — its URL is set as the
+# DATABASE_URL env var in the Render dashboard, not here.
+services:
+  - type: web
+    name: summarizeai-api
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false

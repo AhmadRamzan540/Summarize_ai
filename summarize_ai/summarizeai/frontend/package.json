@@ -1,0 +1,1 @@
+{"description":"SummarizeAI — BART-large text summarization that runs entirely in the browser.","devDependencies":{"serve":"^14.2.0"},"name":"summarizeai-frontend","private":true,"scripts":{"dev":"npx serve -l 4173 .","preview":"npx serve -l 4173 ."},"version":"1.0.0"}
